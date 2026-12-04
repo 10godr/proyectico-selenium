@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulario de registro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <form id="formulario">
+      <h1>Formulario - Proyecto Selenium</h1>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="campo"> 
+          <label for="apellido">Apellido</label>
+          <input type="text" id="apellido" name="apellido" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo</label>
+        <input type="email" id="correo" name="correo" required>
+      </div>
+
+      <fieldset>
+        <legend>Género</legend>
+        <input type="radio" id="masculino" name="genero" value="Masculino" required>
+        <label for="masculino">Masculino</label>
+        <input type="radio" id="femenino" name="genero" value="Femenino">
+        <label for="femenino">Femenino</label>
+        <input type="radio" id="otro" name="genero" value="Otro">
+        <label for="otro">Otro</label>
+      </fieldset>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input type="number" id="telefono" name="telefono" aria-describedby="ayuda-telefono" required>
+          <small class="ayuda" id="ayuda-telefono">Solo números, sin guiones</small>
+        </div>
+        <div class="campo">
+          <label for="nacimiento">Fecha de nacimiento</label>
+          <input type="date" id="nacimiento" name="nacimiento" required>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="materias">Materias</label>
+        <input type="text" id="materias" name="materias" list="lista-materias" autocomplete="off" aria-describedby="ayuda-materias">
+        <small class="ayuda" id="ayuda-materias">Escribe y elige una de la lista</small>
+        <datalist id="lista-materias">
+          <option value="Matemáticas">
+          <option value="Física">
+          <option value="Química">
+          <option value="Programación">
+          <option value="Inglés">
+          <option value="Historia">
+        </datalist>
+      </div>
+
+      <fieldset>
+        <legend>Hobbies</legend>
+        <input type="checkbox" id="deportes" name="hobby" value="Deportes">
+        <label for="deportes">Deportes</label>
+        <input type="checkbox" id="lectura" name="hobby" value="Lectura">
+        <label for="lectura">Lectura</label>
+        <input type="checkbox" id="musica" name="hobby" value="Música">
+        <label for="musica">Música</label>
+      </fieldset>
+
+      <div class="campo">
+        <label for="imagen">Foto</label>
+        <div class="subir">
+          <input type="file" id="imagen" name="imagen" accept="image/*">
+          <img id="vista-previa" alt="" hidden>
+          <span id="subir-texto">Toca aquí para subir tu foto</span>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="direccion">Dirección</label>
+        <textarea id="direccion" name="direccion"></textarea>
+      </div>
+
+      <div class="fila">
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="estado" required>
+            <option value="">Elige un estado</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="ciudad">Ciudad</label>
+          <select id="ciudad" name="ciudad" required disabled>
+            <option value="">Primero el estado</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" id="enviar">Enviar</button>
+    </form>
+
+    <section id="resultado" aria-live="polite">
+      <h2>Formulario enviado</h2>
+      <dl id="datos"></dl>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
